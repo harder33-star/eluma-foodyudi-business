@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELUMA — Analyse Post-RDV | Projet Food Business</title>
+<style>
+:root {
+  --deep: #343A3F;
+  --text: #202629;
+  --bg: #F6F2EC;
+  --bg2: #E6DED6;
+  --red: #E13B56;
+  --soft: #CDBFB6;
+  --violet: #9B59B6;
+  --violet-bg: #F0E6F6;
+  --green: #27AE60;
+  --green-bg: #E6F5EC;
+  --red-bg: #FDEDEE;
+  --white: #FFFFFF;
+  --gold: #D4A017;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(225,59,86,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 50%, rgba(155,89,182,0.06) 0%, transparent 50%);
+  animation: heroGlow 12s ease-in-out infinite alternate;
+}
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-3%, 2%) scale(1.05); }
+}
+.hero-content { position: relative; z-index: 1; padding: 2rem; }
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--bg);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.3rem;
+}
+.hero .tagline {
+  color: var(--soft);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+.hero .divider {
+  width: 120px; height: 3px;
+  background: var(--red);
+  margin: 0 auto 2rem;
+}
+.hero .doc-type {
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.hero .project-info {
+  color: var(--bg);
+  font-size: 1.05rem;
+}
+.hero .project-info span { opacity: 0.5; }
+.hero .date {
+  color: var(--soft);
+  font-size: 0.85rem;
+  margin-top: 1.5rem;
+}
+.hero .scroll-indicator {
+  position: absolute;
+  bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: var(--soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+  animation: bounce 2s ease infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+.scroll-indicator .arrow {
+  display: block;
+  margin: 0.5rem auto 0;
+  width: 20px; height: 20px;
+  border-right: 2px solid var(--soft);
+  border-bottom: 2px solid var(--soft);
+  transform: rotate(45deg);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+  background: var(--deep);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.section-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--red);
+}
+.section-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--red);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  color: var(--bg);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.section-header .sub {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.content-section {
+  padding: 3rem 0;
+}
+.content-section h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--deep);
+  margin-bottom: 0.3rem;
+  position: relative;
+}
+.content-section h3::after {
+  content: '';
+  display: block;
+  width: 50px; height: 3px;
+  background: var(--red);
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== CARDS ===== */
+.card {
+  border-radius: 8px;
+  padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+}
+.card-violet { background: var(--violet-bg); }
+.card-violet::before { background: var(--violet); }
+.card-green { background: var(--green-bg); }
+.card-green::before { background: var(--green); }
+.card-red { background: var(--red-bg); }
+.card-red::before { background: var(--red); }
+.card-beige { background: var(--bg2); }
+.card-beige::before { background: var(--soft); }
+.card-gold { background: #FDF8E8; }
+.card-gold::before { background: var(--gold); }
+
+.card h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+.card-violet h4 { color: var(--violet); }
+.card-green h4 { color: var(--green); }
+.card-red h4 { color: var(--red); }
+.card-beige h4 { color: #8B7D6B; }
+.card-gold h4 { color: var(--gold); }
+
+.card p, .card li {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.card ul { padding-left: 1.2rem; }
+.card li { margin-bottom: 0.3rem; }
+
+/* ===== PROFILE CARDS ===== */
+.profile {
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+.profile.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.profile-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.profile-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--deep);
+}
+.profile-subtitle {
+  color: var(--soft);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.positive {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ===== VERSES ===== */
+.verse {
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  border-left: 3px solid var(--violet);
+  background: rgba(155,89,182,0.04);
+  border-radius: 0 6px 6px 0;
+}
+.verse .ref {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--violet);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.verse .text {
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text);
+  margin: 0.3rem 0;
+}
+.verse .comment {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ===== MESSAGE BOX ===== */
+.message-box {
+  background: linear-gradient(135deg, var(--deep) 0%, #4a4f54 100%);
+  color: var(--bg);
+  padding: 1.2rem 1.5rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  position: relative;
+}
+.message-box strong { color: var(--red); }
+.message-box::before {
+  content: 'MESSAGE';
+  position: absolute;
+  top: -8px; left: 1rem;
+  background: var(--red);
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+/* ===== SCENARIOS ===== */
+.scenarios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 640px) {
+  .scenarios { grid-template-columns: 1fr; }
+}
+
+/* ===== PHASE TIMELINE ===== */
+.phase-block {
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.phase-block::before {
+  content: '';
+  position: absolute;
+  left: 0.9rem; top: 2.5rem; bottom: -1.5rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--red), var(--soft));
+}
+.phase-block:last-child::before { display: none; }
+.phase-dot {
+  position: absolute;
+  left: 0; top: 0.2rem;
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phase-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--deep);
+  margin-bottom: 0.3rem;
+}
+.phase-timing {
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.phase-items {
+  list-style: none;
+  padding: 0;
+}
+.phase-items li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  gap: 0.5rem;
+}
+.phase-items li:last-child { border-bottom: none; }
+.phase-items .item-title {
+  font-weight: 600;
+  color: var(--deep);
+  font-size: 0.9rem;
+}
+.phase-items .item-desc {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.15rem;
+}
+.phase-check {
+  color: var(--green);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* ===== CLOSING ===== */
+.closing-section {
+  padding: 4rem 0 3rem;
+}
+.closing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+@media (max-width: 640px) {
+  .closing-grid { grid-template-columns: 1fr; }
+}
+.closing-cta {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  margin: 2rem 0;
+}
+.closing-cta p {
+  font-size: 1rem;
+  color: var(--text);
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.8;
+}
+.closing-cta .cta-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--deep);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.footer h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  color: var(--bg);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.3rem;
+}
+.footer .tagline {
+  color: var(--soft);
+  font-style: italic;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+.footer .contact {
+  color: var(--bg);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+.footer .final-verse {
+  max-width: 550px;
+  margin: 0 auto;
+  color: var(--soft);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.footer .final-verse strong {
+  color: var(--bg);
+  font-style: normal;
+}
+.footer .divider {
+  width: 80px; height: 2px;
+  background: var(--red);
+  margin: 0 auto 2rem;
+}
+
+/* ===== CHART ===== */
+.chart-container {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.chart-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  color: var(--deep);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.bar-chart { display: flex; flex-direction: column; gap: 0.75rem; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bar-label {
+  width: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--deep);
+  text-align: right;
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  height: 28px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: white;
+  width: 0;
+  transition: width 1.5s ease;
+}
+.bar-fill.animated { width: var(--target); }
+
+/* Airbag timeline */
+.timeline-visual {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 160px;
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--bg2);
+  margin: 1rem 0;
+  position: relative;
+}
+.timeline-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.timeline-bar .amount {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--deep);
+  margin-bottom: 0.3rem;
+}
+.timeline-bar .bar {
+  width: 40px;
+  border-radius: 4px 4px 0 0;
+  transition: height 1.2s ease;
+}
+.timeline-bar .period {
+  font-size: 0.7rem;
+  color: var(--soft);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== CONFIDENTIAL BANNER ===== */
+.confidential {
+  background: var(--deep);
+  color: var(--soft);
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== INTRO QUOTE ===== */
+.intro-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--red);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin: 2rem 0;
+  border-top: 1px solid var(--bg2);
+  border-bottom: 1px solid var(--bg2);
+}
+
+/* ===== GAUGE ===== */
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 640px) {
+  .gauge-grid { grid-template-columns: 1fr; }
+}
+.gauge-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.gauge-card .name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--deep);
+  margin-bottom: 0.75rem;
+}
+.gauge-ring {
+  width: 90px; height: 90px;
+  margin: 0 auto 0.5rem;
+  position: relative;
+}
+.gauge-ring svg { transform: rotate(-90deg); }
+.gauge-ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.gauge-bg { stroke: var(--bg); }
+.gauge-fill {
+  stroke-dasharray: 251;
+  transition: stroke-dashoffset 1.5s ease;
+}
+.gauge-value {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.gauge-label {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="confidential">Document confidentiel — ELUMA SRL — Mehdi Benlahoucine</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="serif">ELUMA</h1>
+    <p class="tagline">Et si c'&eacute;tait toi la solution...</p>
+    <div class="divider"></div>
+    <p class="doc-type">Analyse Post-RDV</p>
+    <p class="project-info">Projet Food Business<br>Yudy <span>&middot;</span> Chantal <span>&middot;</span> Stelly</p>
+    <p class="date">7 avril 2026</p>
+  </div>
+  <div class="scroll-indicator">
+    DÉCOUVRIR
+    <span class="arrow"></span>
+  </div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<div class="container">
+  <section class="content-section fade-in">
+    <h3>Avant de commencer</h3>
+    <p>Ce document est une analyse brute et honn&ecirc;te de ce que j'ai observ&eacute; lors de notre rencontre du 6 avril. Il n'est pas l&agrave; pour vous faire plaisir. Il est l&agrave; pour nous faire avancer &mdash; <strong>ensemble</strong>.</p>
+    <p style="margin-top:1rem;"><strong>Ce que vous allez lire va peut-&ecirc;tre vous secouer. C'est le but.</strong> Un ami vous dit ce que vous voulez entendre. Un mentor vous dit ce que vous avez besoin d'entendre. Et je me consid&egrave;re un peu comme les deux.</p>
+
+    <div class="card card-violet" style="margin-top: 1.5rem;">
+      <h4>Ce que contient ce document</h4>
+      <ol style="padding-left:1.2rem;">
+        <li>Ce que j'ai vu de chacune d'entre vous (sans filtre)</li>
+        <li>Ce que notre foi nous demande vraiment (versets &agrave; l'appui)</li>
+        <li>La r&eacute;alit&eacute; des aides financi&egrave;res (pas le r&ecirc;ve, les faits)</li>
+        <li>Les questions vitales &agrave; trancher entre vous</li>
+        <li>Un plan d'action concret en 3 phases</li>
+        <li>La suite &mdash; et le choix qui est devant nous</li>
+      </ol>
+    </div>
+
+    <p class="intro-quote">&laquo; Comprendre les humains avant de comprendre le business. &raquo;</p>
+  </section>
+</div>
+
+<!-- ===== SECTION 1 : PROFILS ===== -->
+<section class="section-header">
+  <div class="section-number">01</div>
+  <h2>Ce que j'ai vu</h2>
+  <p class="sub">L'analyse de notre rencontre &mdash; sans filtre, avec respect</p>
+</section>
+
+<!-- Forces gauge -->
+<div class="container">
+  <section class="content-section">
+    <div class="gauge-grid fade-in">
+      <div class="gauge-card">
+        <div class="name">Chantal</div>
+        <div class="gauge-ring">
+          <svg viewBox="0 0 90 90">
+            <circle class="gauge-bg" cx="45" cy="45" r="40"/>
+            <circle class="gauge-fill" cx="45" cy="45" r="40" stroke="#E13B56" style="stroke-dashoffset: 251;" data-target="25"/>
+          </svg>
+          <div class="gauge-value" style="color:var(--red);">90%</div>
+        </div>
+        <div class="gauge-label">Savoir-faire cuisine</div>
+      </div>
+      <div class="gauge-card">
+        <div class="name">Yudy</div>
+        <div class="gauge-ring">
+          <svg viewBox="0 0 90 90">
+            <circle class="gauge-bg" cx="45" cy="45" r="40"/>
+            <circle class="gauge-fill" cx="45" cy="45" r="40" stroke="#9B59B6" style="stroke-dashoffset: 251;" data-target="63"/>
+          </svg>
+          <div class="gauge-value" style="color:var(--violet);">75%</div>
+        </div>
+        <div class="gauge-label">Vision strat&eacute;gique</div>
+      </div>
+      <div class="gauge-card">
+        <div class="name">Stelly</div>
+        <div class="gauge-ring">
+          <svg viewBox="0 0 90 90">
+            <circle class="gauge-bg" cx="45" cy="45" r="40"/>
+            <circle class="gauge-fill" cx="45" cy="45" r="40" stroke="#27AE60" style="stroke-dashoffset: 251;" data-target="126"/>
+          </svg>
+          <div class="gauge-value" style="color:var(--green);">50%</div>
+        </div>
+        <div class="gauge-label">R&ocirc;le &agrave; d&eacute;finir</div>
+      </div>
+    </div>
+
+    <!-- CHANTAL -->
+    <div class="profile fade-in">
+      <div class="profile-header">
+        <div class="profile-avatar" style="background: linear-gradient(135deg, #E13B56, #c0293f);">C</div>
+        <div>
+          <div class="profile-name">Chantal &mdash; La Cheffe qui ne voit pas ses angles morts</div>
+        </div>
+      </div>
+
+      <p class="positive">&#10003; Ce que j'ai vu de positif</p>
+      <p>Tu as un don rare. 30 ans de pratique. Tu cuisines pour 200-300 personnes en &eacute;v&eacute;nementiel &mdash; mariages, f&ecirc;tes, ASBL. Tes recettes sortent de ta t&ecirc;te. Tu as commenc&eacute; &agrave; 11 ans avec un M&eacute;rou Bellevue pour des invit&eacute;s. Tu optimises naturellement. Tu as d&eacute;j&agrave; des t&eacute;moignages de gens qui paient pour tes plats. Ce capital, la plupart des entrepreneurs qui d&eacute;marrent en r&ecirc;vent.</p>
+
+      <div class="card card-red" style="margin-top:1.5rem;">
+        <h4>Ce que je dois te dire</h4>
+        <p>Ta confiance en Dieu est une force &mdash; et je partage cette foi. Mais je sais aussi que Dieu nous demande de faire notre part. Entre savoir cuisiner pour 300 personnes et faire tourner un business rentable &agrave; 3, il y a un gouffre.</p>
+        <p style="margin-top:0.8rem;">Tu ne sais pas encore combien tu dois facturer pour que chacune gagne 1&nbsp;500&nbsp;&euro;/mois. Tu ne sais pas comment structurer une soci&eacute;t&eacute;. Tu ne connais pas les obligations alimentaires. Ce n'est pas un reproche &mdash; c'est simplement la r&eacute;alit&eacute; d'aujourd'hui. Et la bonne nouvelle, c'est que &ccedil;a se corrige.</p>
+      </div>
+
+      <div class="card card-beige">
+        <h4>Comment fonctionne le cerveau que Dieu t'a donn&eacute;</h4>
+        <p>Notre cerveau est fait pour nous prot&eacute;ger, mais aussi pour nous tromper. Il a une tendance naturelle &agrave; surestimer nos chances de succ&egrave;s &mdash; &ccedil;a s'appelle le biais d'optimisme. Concr&egrave;tement : quand on demande &agrave; des entrepreneurs si leur projet va marcher, plus de 80% disent oui avec certitude. Dans la r&eacute;alit&eacute;, les chiffres sont beaucoup plus durs. Ce n'est pas de la foi &mdash; c'est le cerveau qui filtre les mauvaises nouvelles. &Ccedil;a ne veut pas dire qu'il ne faut pas y croire. &Ccedil;a veut dire qu'il faut AUSSI planifier.</p>
+      </div>
+
+      <div class="verse">
+        <span class="ref">Proverbes 21:5</span>
+        <p class="text">&laquo; Les projets de l'homme diligent ne m&egrave;nent qu'&agrave; l'abondance, mais celui qui agit avec pr&eacute;cipitation n'arrive qu'au d&eacute;nuement. &raquo;</p>
+      </div>
+      <div class="verse">
+        <span class="ref">Eccl&eacute;siaste 11:4</span>
+        <p class="text">&laquo; Celui qui observe le vent ne s&egrave;mera point, et celui qui regarde les nuages ne moissonnera point. &raquo;</p>
+      </div>
+
+      <div class="message-box">
+        Chantal, tu es le pilier technique de ce projet. Mais accepte que savoir-faire et savoir-g&eacute;rer, ce n'est pas la m&ecirc;me chose. Et laisse les autres te challenger &mdash; c'est comme &ccedil;a qu'on avance.
+      </div>
+    </div>
+
+    <!-- YUDY -->
+    <div class="profile fade-in">
+      <div class="profile-header">
+        <div class="profile-avatar" style="background: linear-gradient(135deg, #9B59B6, #7D3C98);">Y</div>
+        <div>
+          <div class="profile-name">Yudy &mdash; La Strat&egrave;ge qui ne se voit pas</div>
+        </div>
+      </div>
+
+      <p class="positive">&#10003; Ce que j'ai vu de positif</p>
+      <p>Tu es celle qui m'a le plus impressionn&eacute;. Pas parce que tu as parl&eacute; fort &mdash; l'inverse. Tu as parl&eacute; peu, mais chaque mot comptait. C'est toi qui as dit &laquo;&nbsp;il faut d'abord savoir si on lance&nbsp;&raquo;. C'est toi qui as parl&eacute; des mamans d&eacute;bord&eacute;es qui veulent manger bon sans se ruiner. C'est toi qui penses r&eacute;sultat avant &eacute;motion. Tu as un vrai regard strat&eacute;gique.</p>
+
+      <div class="card card-violet" style="margin-top:1.5rem;">
+        <h4>Le diagnostic</h4>
+        <p>Ton syndrome de l'imposteur te fait croire que tu n'as rien &agrave; apporter parce que tu es &laquo;&nbsp;la plus jeune&nbsp;&raquo;. C'est faux. Chantal a les mains. Toi tu as la t&ecirc;te. Ce projet a besoin des deux. Tu devrais &ecirc;tre celle qui g&egrave;re la strat&eacute;gie et la communication &mdash; en bin&ocirc;me avec Chantal, pas dans son ombre. Prends ta place. Pas &laquo;&nbsp;un jour&nbsp;&raquo; &mdash; <strong>maintenant</strong>.</p>
+      </div>
+
+      <div class="card card-beige">
+        <h4>Comment fonctionne le cerveau que Dieu t'a donn&eacute;</h4>
+        <p>Il y a un ph&eacute;nom&egrave;ne bien connu : les personnes les plus comp&eacute;tentes ont tendance &agrave; sous-estimer leurs capacit&eacute;s. Pourquoi ? Parce que ce qui leur vient facilement, elles supposent que c'est facile pour tout le monde. C'est l'inverse des personnes qui ne savent rien et qui pensent tout savoir. Toi, tu sais beaucoup et tu penses ne rien savoir. Ton silence n'est pas un manque de comp&eacute;tence &mdash; c'est ton cerveau qui ment sur ta propre valeur. Le fait que tu doutes prouve justement que tu r&eacute;fl&eacute;chis.</p>
+      </div>
+
+      <div class="verse">
+        <span class="ref">J&eacute;r&eacute;mie 1:7</span>
+        <p class="text">&laquo; Ne dis pas : Je suis un enfant. Car tu iras vers tous ceux aupr&egrave;s de qui je t'enverrai. &raquo;</p>
+      </div>
+      <div class="verse">
+        <span class="ref">1 Timoth&eacute;e 4:12</span>
+        <p class="text">&laquo; Que personne ne m&eacute;prise ta jeunesse ; mais sois un mod&egrave;le pour les fid&egrave;les. &raquo;</p>
+      </div>
+
+      <div class="message-box">
+        Yudy, ta jeunesse n'est pas un handicap. C'est un avantage. Tu vois clair, tu penses juste. Ce projet a autant besoin de ta t&ecirc;te que des mains de Chantal.
+      </div>
+    </div>
+
+    <!-- STELLY -->
+    <div class="profile fade-in">
+      <div class="profile-header">
+        <div class="profile-avatar" style="background: linear-gradient(135deg, #27AE60, #1E8449);">S</div>
+        <div>
+          <div class="profile-name">Stelly &mdash; Celle qui n'a pas encore trouv&eacute; sa place</div>
+        </div>
+      </div>
+
+      <p class="positive">&#10003; Ce que j'ai vu de positif</p>
+      <p>Tu am&egrave;nes quelque chose que les deux autres n'ont pas : le doute utile. Quand Chantal fonce et que Yudy observe, toi tu dis &laquo;&nbsp;attendez, on a bien r&eacute;fl&eacute;chi &agrave; &ccedil;a ?&nbsp;&raquo;. C'est une qualit&eacute; rare et pr&eacute;cieuse dans un business. Tu mets de l'&eacute;nergie, de l'humour, tu es loyale. Et surtout, tu as la volont&eacute; &mdash; les filles l'ont dit elles-m&ecirc;mes.</p>
+
+      <div class="card card-violet" style="margin-top:1.5rem;">
+        <h4>Ce que tu dois entendre</h4>
+        <p>Aujourd'hui, ton r&ocirc;le dans ce business n'est pas encore d&eacute;fini. Et c'est normal &mdash; tu l'as dit toi-m&ecirc;me, tu cherches encore. Ce n'est pas un d&eacute;faut, c'est juste un chantier &agrave; ouvrir.</p>
+        <p style="margin-top:0.8rem;">Mais voil&agrave; la r&eacute;alit&eacute; : un business &agrave; 3 o&ugrave; chacune ne sait pas exactement pourquoi elle est l&agrave;, &ccedil;a cr&eacute;e de la frustration. Pas tout de suite &mdash; mais dans 3, 6 mois. Tu m&eacute;rites mieux que de te sentir spectatrice. Tu m&eacute;rites un r&ocirc;le clair : logistique, livraison, relation client, administratif &mdash; quelque chose de concret qui est &Agrave; TOI.</p>
+        <p style="margin-top:0.8rem;">Le doute que tu ressens n'est pas une faiblesse. C'est le signal que tu veux bien faire. <strong>Transforme-le en action.</strong></p>
+      </div>
+
+      <div class="card card-beige">
+        <h4>Comment fonctionne le cerveau que Dieu t'a donn&eacute;</h4>
+        <p>Dans un groupe, notre cerveau a besoin de savoir quel est notre r&ocirc;le pour rester engag&eacute;. Sans r&ocirc;le clair, on se d&eacute;sengage progressivement &mdash; pas par mauvaise volont&eacute;, mais parce que le cerveau ne sait pas o&ugrave; mettre son &eacute;nergie. C'est naturel. La solution est simple : donne-toi une responsabilit&eacute; pr&eacute;cise, et tu verras que ta motivation va suivre.</p>
+      </div>
+
+      <div class="verse">
+        <span class="ref">Proverbes 27:17</span>
+        <p class="text">&laquo; Comme le fer aiguise le fer, ainsi un homme aiguise un autre homme. &raquo;</p>
+      </div>
+
+      <div class="message-box">
+        Stelly, tu as ta place dans ce projet. Mais c'est &agrave; toi de la d&eacute;finir et de la prendre. Personne ne le fera &agrave; ta place &mdash; et tu en es capable.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SECTION 2 : FOI ===== -->
+<section class="section-header">
+  <div class="section-number">02</div>
+  <h2>Ce que notre foi<br>nous demande vraiment</h2>
+  <p class="sub">Dieu pourvoit &mdash; mais &agrave; ceux qui se mettent en mouvement</p>
+</section>
+
+<div class="container">
+  <section class="content-section fade-in">
+    <h3>Nous croyons en Dieu. Et Dieu nous demande d'agir.</h3>
+    <p>Je partage votre foi. Et c'est justement parce que je crois que Dieu peut faire des choses extraordinaires que je sais aussi qu'Il nous demande de pr&eacute;parer le terrain. Dieu ne b&eacute;nit pas l'inaction &mdash; Il b&eacute;nit l'effort sinc&egrave;re.</p>
+
+    <div style="margin-top: 2rem;">
+      <div class="verse fade-in">
+        <span class="ref">Jacques 2:26</span>
+        <p class="text">&laquo; Comme le corps sans &acirc;me est mort, de m&ecirc;me la foi sans les oeuvres est morte. &raquo;</p>
+        <p class="comment">Croire que &ccedil;a va marcher, c'est bien. Agir pour que &ccedil;a marche, c'est ce que Dieu demande.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Proverbes 14:23</span>
+        <p class="text">&laquo; Tout travail procure un profit, mais les paroles en l'air ne m&egrave;nent qu'&agrave; la mis&egrave;re. &raquo;</p>
+        <p class="comment">Discuter du projet pendant des mois sans poser une action concr&egrave;te = paroles en l'air.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Proverbes 6:6-8</span>
+        <p class="text">&laquo; Va vers la fourmi ; consid&egrave;re ses voies, et deviens sage. Elle pr&eacute;pare en &eacute;t&eacute; sa nourriture. &raquo;</p>
+        <p class="comment">M&ecirc;me la fourmi ne compte pas sur la providence seule. Elle pr&eacute;pare.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">2 Thessaloniciens 3:10</span>
+        <p class="text">&laquo; Si quelqu'un ne veut pas travailler, qu'il ne mange pas non plus. &raquo;</p>
+        <p class="comment">Direct. Sans ambigu&iuml;t&eacute;.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Eccl&eacute;siaste 9:10</span>
+        <p class="text">&laquo; Tout ce que ta main trouve &agrave; faire avec ta force, fais-le. &raquo;</p>
+        <p class="comment">Le temps d'agir, c'est maintenant. Pas demain. Pas quand tout sera parfait.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Proverbes 16:3</span>
+        <p class="text">&laquo; Recommande &agrave; l'&Eacute;ternel tes oeuvres, et tes projets r&eacute;ussiront. &raquo;</p>
+        <p class="comment">Recommande tes OEUVRES &mdash; pas tes r&ecirc;ves, pas tes intentions. Tes actions.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Proverbes 24:27</span>
+        <p class="text">&laquo; Pr&eacute;pare ton ouvrage au-dehors, mets ton champ en &eacute;tat ; apr&egrave;s, tu b&acirc;tiras ta maison. &raquo;</p>
+        <p class="comment">Construis les fondations d'abord. Le fruit viendra ensuite.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Proverbes 13:4</span>
+        <p class="text">&laquo; L'&acirc;me du paresseux a des d&eacute;sirs qu'il ne peut satisfaire ; mais l'&acirc;me des hommes diligents sera rassasi&eacute;e. &raquo;</p>
+        <p class="comment">D&eacute;sirer le succ&egrave;s ne suffit pas. Il faut la diligence.</p>
+      </div>
+      <div class="verse fade-in">
+        <span class="ref">Proverbes 31:16-17</span>
+        <p class="text">&laquo; Elle pense &agrave; un champ, et elle l'acquiert ; du fruit de son travail elle plante une vigne. &raquo;</p>
+        <p class="comment">La femme de Proverbes 31 ne prie pas pour un champ. Elle l'acquiert. Du fruit de SON travail.</p>
+      </div>
+    </div>
+
+    <div class="message-box" style="margin-top:2rem;">
+      Dieu ne va pas cr&eacute;er notre soci&eacute;t&eacute;, faire notre &eacute;tude de march&eacute;, ou nous inscrire &agrave; l'AFSCA. Il nous a donn&eacute; les mains, le talent et l'intelligence. <strong>Utilisons-les.</strong>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SECTION 3 : AIDES ===== -->
+<section class="section-header">
+  <div class="section-number">03</div>
+  <h2>La r&eacute;alit&eacute; des aides</h2>
+  <p class="sub">Pas le r&ecirc;ve. Les faits.</p>
+</section>
+
+<div class="container">
+  <section class="content-section">
+    <h3 class="fade-in">Les aides financi&egrave;res &mdash; ce que vous pouvez VRAIMENT obtenir</h3>
+
+    <div class="card card-green fade-in">
+      <h4>Aide Airbag (Forem) &mdash; jusqu'&agrave; 12&nbsp;500&nbsp;&euro; par personne</h4>
+      <p>C'est l'aide principale pour les personnes qui se lancent comme ind&eacute;pendant &agrave; titre principal en Wallonie. <strong>MAIS</strong> elle est vers&eacute;e en 4 tranches sur 2 ANS.</p>
+    </div>
+
+    <!-- Airbag visual -->
+    <div class="chart-container fade-in">
+      <div class="chart-title">Versement Aide Airbag &mdash; &eacute;chelonn&eacute; sur 24 mois</div>
+      <div class="timeline-visual" id="airbag-chart">
+        <div class="timeline-bar">
+          <div class="amount">4&nbsp;200 &euro;</div>
+          <div class="bar" style="width:40px; height:0; background: linear-gradient(to top, #27AE60, #2ECC71);" data-height="110"></div>
+          <div class="period">Mois 1-4</div>
+        </div>
+        <div class="timeline-bar">
+          <div class="amount">3&nbsp;600 &euro;</div>
+          <div class="bar" style="width:40px; height:0; background: linear-gradient(to top, #27AE60, #2ECC71);" data-height="94"></div>
+          <div class="period">Mois 12</div>
+        </div>
+        <div class="timeline-bar">
+          <div class="amount">2&nbsp;700 &euro;</div>
+          <div class="bar" style="width:40px; height:0; background: linear-gradient(to top, #D4A017, #F0C040);" data-height="70"></div>
+          <div class="period">Mois 18</div>
+        </div>
+        <div class="timeline-bar">
+          <div class="amount">2&nbsp;000 &euro;</div>
+          <div class="bar" style="width:40px; height:0; background: linear-gradient(to top, #E13B56, #F06070);" data-height="52"></div>
+          <div class="period">Mois 24</div>
+        </div>
+      </div>
+      <p style="text-align:center; font-size:0.8rem; color:var(--soft); margin-top:0.5rem;">Conditions : renoncer au ch&ocirc;mage, &ecirc;tre accompagn&eacute; par une structure agr&eacute;&eacute;e (SAACE) ou form&eacute; &agrave; l'IFAPME, demande AVANT affiliation.</p>
+    </div>
+
+    <div class="card card-red fade-in">
+      <h4>Le fantasme des 3 x 6&nbsp;000&nbsp;&euro;</h4>
+      <p>L'aide est par PROJET, pas par personne. Obtenir 3 aides s&eacute;par&eacute;es pour le m&ecirc;me projet revient &agrave; mentir sur les conditions. Le risque : remboursement int&eacute;gral + sanctions. <strong>Oubliez cette id&eacute;e.</strong> Comptez sur 1 aide Airbag maximum pour le projet, &agrave; partager.</p>
+    </div>
+
+    <div class="message-box fade-in">
+      <strong>LE MESSAGE CL&Eacute; :</strong> Les aides existent, mais elles viennent avec des conditions, des d&eacute;lais, et des montants plus modestes que ce que vous imaginez. Votre vrai capital, c'est votre savoir-faire, vos t&eacute;moignages existants, et votre capacit&eacute; &agrave; vous organiser. Ne comptez que sur vous-m&ecirc;mes &mdash; et si une aide tombe, c'est du bonus.
+    </div>
+
+    <div class="verse fade-in">
+      <span class="ref">Proverbes 12:11</span>
+      <p class="text">&laquo; Celui qui cultive son champ est rassasi&eacute; de pain, mais celui qui poursuit des choses vaines est d&eacute;pourvu de sens. &raquo;</p>
+    </div>
+
+    <!-- ===== OBLIGATIONS ===== -->
+    <h3 class="fade-in" style="margin-top:3rem;">Les obligations l&eacute;gales &mdash; ne vous faites pas pi&eacute;ger</h3>
+
+    <div class="card card-beige fade-in">
+      <h4>AFSCA &mdash; ce que vous devez savoir</h4>
+      <p>En Belgique, vendre de la nourriture n&eacute;cessite un enregistrement AFSCA. <strong>POUR COMMENCER :</strong> vous pouvez tester &agrave; petite &eacute;chelle (quelques dizaines de plats par semaine, client&egrave;le limit&eacute;e) de fa&ccedil;on informelle pendant 1 &agrave; 2 mois. &Ccedil;a vous permet de valider le march&eacute; sans bloquer. Mais d&egrave;s que &ccedil;a prend, il faut r&eacute;gulariser.</p>
+    </div>
+
+    <div class="card card-red fade-in">
+      <h4>Ch&ocirc;mage + activit&eacute; = DANGER si pas cadr&eacute;</h4>
+      <p>Vous touchez le ch&ocirc;mage. Vous vendez des plats. Sans TVA, sans soci&eacute;t&eacute;. Le risque : <strong>remboursement int&eacute;gral des allocations + sanctions.</strong></p>
+      <p style="margin-top:0.8rem;">Vous DEVEZ consulter un comptable/fiscaliste AVANT de scaler. Voici les questions &agrave; poser :</p>
+      <ol style="padding-left:1.2rem; margin-top:0.5rem;">
+        <li>Peut-on cumuler ch&ocirc;mage et activit&eacute; en phase de test ?</li>
+        <li>Quel statut juridique choisir (SRL, SNC, compl&eacute;mentaire) ?</li>
+        <li>&Agrave; partir de quel montant doit-on d&eacute;clarer ?</li>
+        <li>Comment structurer les revenus &agrave; 3 associ&eacute;es ?</li>
+        <li>Peut-on b&eacute;n&eacute;ficier de l'Airbag ET conserver un mi-temps ?</li>
+      </ol>
+    </div>
+
+    <div class="card card-green fade-in">
+      <h4>Je peux vous mettre en contact avec 2 types de comptables</h4>
+      <p><strong>Option 1</strong> &mdash; Un cabinet institutionnel. Professionnel, structur&eacute;, mais un peu plus cher. Pour celles qui veulent du classique et du cadr&eacute;.</p>
+      <p style="margin-top:0.8rem;"><strong>Option 2</strong> &mdash; Une personne de confiance que je connais personnellement. Pas juste un comptable &mdash; un vrai analyste financier qui peut optimiser vos co&ucirc;ts et vous comprendre dans votre r&eacute;alit&eacute;. Je n'ai aucun int&eacute;r&ecirc;t financier &agrave; vous le recommander. Ce que je vous propose, c'est simplement de le rencontrer pour que vous puissiez vous faire votre propre avis.</p>
+    </div>
+
+    <div class="card card-beige fade-in">
+      <h4>Formagestion &mdash; un bon r&eacute;flexe</h4>
+      <p>La formation que vous suivez est une bonne initiative. Profitez-en pour poser vos questions sur les aides et les d&eacute;marches. C'est g&eacute;n&eacute;rique mais utile pour les bases.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SECTION 4 : QUESTIONS ===== -->
+<section class="section-header">
+  <div class="section-number">04</div>
+  <h2>Les questions vitales</h2>
+  <p class="sub">Ce que vous devez trancher entre vous &mdash; avant tout le reste</p>
+</section>
+
+<div class="container">
+  <section class="content-section">
+
+    <!-- Q1 -->
+    <h3 class="fade-in">Question #1 &mdash; Est-ce qu'on lance ?</h3>
+    <div class="card card-red fade-in">
+      <p>Pas &laquo;&nbsp;on va voir&nbsp;&raquo;. Pas &laquo;&nbsp;si Dieu le veut&nbsp;&raquo; sans rien faire derri&egrave;re. Pas &laquo;&nbsp;on verra quand on aura la formation&nbsp;&raquo;. <strong>OUI ou NON.</strong> Si c'est non, ce document ne sert &agrave; rien. Si c'est oui, tout ce qui suit en d&eacute;coule.</p>
+    </div>
+
+    <!-- Q2 -->
+    <h3 class="fade-in" style="margin-top:2.5rem;">Question #2 &mdash; Quel sc&eacute;nario ?</h3>
+    <p class="fade-in">C'est LA question centrale. Tout en d&eacute;pend.</p>
+
+    <div class="scenarios fade-in">
+      <div class="card card-green">
+        <h4>Sc&eacute;nario A : Mi-temps + Business</h4>
+        <ul>
+          <li>Chacune travaille &agrave; mi-temps</li>
+          <li>Pression financi&egrave;re r&eacute;duite</li>
+          <li>Croissance plus lente mais s&ucirc;re</li>
+          <li>Objectif : 1&nbsp;500&nbsp;&euro;/mois/pers.</li>
+        </ul>
+        <p style="margin-top:0.8rem; font-weight:600; color:var(--green); font-size:0.85rem;">Questions &agrave; se poser :</p>
+        <ul style="font-size:0.85rem;">
+          <li>Quel mi-temps ? Horaires compatibles ?</li>
+          <li>Qui garde les enfants quand ?</li>
+          <li>Combien d'heures R&Eacute;ELLES pour le business ?</li>
+          <li>Cumul mi-temps + ind&eacute;pendant ?</li>
+        </ul>
+      </div>
+      <div class="card card-red">
+        <h4>Sc&eacute;nario B : Full business</h4>
+        <ul>
+          <li>Toutes &agrave; temps plein sur le projet</li>
+          <li>Pas de filet de s&eacute;curit&eacute; salarial</li>
+          <li>Pression financi&egrave;re maximale</li>
+          <li>Objectif : 3&nbsp;000&nbsp;&euro;/mois/pers. minimum</li>
+        </ul>
+        <p style="margin-top:0.8rem; font-weight:600; color:var(--red); font-size:0.85rem;">Questions &agrave; se poser :</p>
+        <ul style="font-size:0.85rem;">
+          <li>Combien de mois de survie financi&egrave;re ?</li>
+          <li>Si pas de CA au mois 3, que fait-on ?</li>
+          <li>&Ecirc;tes-vous TOUTES pr&ecirc;tes &agrave; ce risque ?</li>
+          <li>Quel montant en r&eacute;serve de s&eacute;curit&eacute; ?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-beige fade-in">
+      <h4>Dans les DEUX sc&eacute;narios</h4>
+      <ul>
+        <li>Combien d'heures par semaine CHACUNE peut donner ?</li>
+        <li>Qui garde les enfants quand toutes les 3 travaillent ?</li>
+        <li>Quel jour fixe est consacr&eacute; au business ?</li>
+        <li>Si une est indisponible 2 semaines, que se passe-t-il ?</li>
+      </ul>
+    </div>
+
+    <!-- Q3-5 -->
+    <h3 class="fade-in" style="margin-top:2.5rem;">Questions #3 &agrave; #5 &mdash; Produit, chiffres et livraison</h3>
+
+    <div class="card card-beige fade-in">
+      <h4>#3 &mdash; Chaud ou sous vide/r&eacute;chauffer ?</h4>
+      <p>Ce sont DEUX business compl&egrave;tement diff&eacute;rents.<br><strong>Chaud</strong> = livraison &agrave; l'heure des repas, stress, contrainte horaire.<br><strong>Sous vide/r&eacute;chauffer</strong> = livraison flexible, production en batch, plus simple.</p>
+      <p style="margin-top:0.6rem; color:var(--green); font-weight:600;">Recommandation : commencez par le sous vide/r&eacute;chauffer.</p>
+    </div>
+
+    <div class="card card-violet fade-in">
+      <h4>#4 &mdash; Combien &ccedil;a co&ucirc;te, combien &ccedil;a rapporte ?</h4>
+      <p>Chantal conna&icirc;t ses co&ucirc;ts de t&ecirc;te. Il faut les &Eacute;CRIRE. Pour chaque plat :</p>
+      <ul>
+        <li>Co&ucirc;t ingr&eacute;dients (au gramme, prix r&eacute;els)</li>
+        <li>Co&ucirc;t emballage + &eacute;nergie (estim&eacute;)</li>
+        <li>Temps de pr&eacute;paration</li>
+        <li>Co&ucirc;t de livraison</li>
+      </ul>
+      <p style="margin-top:0.8rem;"><strong>Prix de vente minimum = co&ucirc;t total x 3</strong></p>
+    </div>
+
+    <!-- Cost breakdown chart -->
+    <div class="chart-container fade-in">
+      <div class="chart-title">Exemple : d&eacute;composition du prix d'un plat &agrave; 8&nbsp;&euro;</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">Ingr&eacute;dients</span>
+          <div class="bar-track"><div class="bar-fill" style="background: linear-gradient(90deg, #E13B56, #F06070); --target: 33%;">2,65 &euro;</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Emballage</span>
+          <div class="bar-track"><div class="bar-fill" style="background: linear-gradient(90deg, #D4A017, #F0C040); --target: 9%;">0,70 &euro;</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">&Eacute;nergie</span>
+          <div class="bar-track"><div class="bar-fill" style="background: linear-gradient(90deg, #9B59B6, #BB77D6); --target: 5%;">0,40 &euro;</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Marge brute</span>
+          <div class="bar-track"><div class="bar-fill" style="background: linear-gradient(90deg, #27AE60, #2ECC71); --target: 53%;">4,25 &euro;</div></div>
+        </div>
+      </div>
+      <p style="text-align:center; font-size:0.78rem; color:var(--soft); margin-top:0.8rem;">Les chiffres ci-dessus sont indicatifs. Chantal doit calculer ses co&ucirc;ts R&Eacute;ELS plat par plat.</p>
+    </div>
+
+    <div class="card card-beige fade-in">
+      <h4>#5 &mdash; Comment on livre ?</h4>
+      <p><strong>Phase de test :</strong> les clients viennent chercher (z&eacute;ro co&ucirc;t) + livraison perso rayon 10 km.</p>
+      <ul style="margin-top:0.5rem;">
+        <li>Quel jour/cr&eacute;neau pour le retrait ?</li>
+        <li>Qui livre, avec quelle voiture ?</li>
+        <li>&Agrave; partir de combien de commandes la livraison est rentable ?</li>
+        <li>Sous-traitance (&eacute;tudiant, coursier) : &agrave; quel volume ?</li>
+      </ul>
+    </div>
+
+    <div class="verse fade-in">
+      <span class="ref">Luc 14:28</span>
+      <p class="text">&laquo; Lequel de vous, s'il veut b&acirc;tir une tour, ne s'assied d'abord pour calculer la d&eacute;pense ? &raquo;</p>
+    </div>
+
+    <!-- Q6-7 -->
+    <h3 class="fade-in" style="margin-top:2.5rem;">Questions #6 &amp; #7 &mdash; Communication et structure</h3>
+
+    <div class="card card-violet fade-in">
+      <h4>#6 &mdash; Comment on se fait conna&icirc;tre ?</h4>
+      <p>Yudy a dit qu'elle peut g&eacute;rer les r&eacute;seaux. C'est un bon d&eacute;but. Mais &laquo;&nbsp;g&eacute;rer les r&eacute;seaux&nbsp;&raquo; sans strat&eacute;gie, c'est poster dans le vide.</p>
+      <ul style="margin-top:0.8rem;">
+        <li>Quel r&eacute;seau EN PREMIER ? (Facebook pour l'audience chaude, Instagram pour le visuel food)</li>
+        <li>Budget pub : 0 &euro; ? 50 &euro;/mois ?</li>
+        <li>Quel contenu ? (vid&eacute;os de Chantal en cuisine = le plus puissant)</li>
+        <li>Qui filme ? Avec quoi ?</li>
+        <li>Fr&eacute;quence ? (minimum 3x/semaine)</li>
+        <li>Savez-vous comment PARLER aux gens sur les r&eacute;seaux ?</li>
+      </ul>
+      <p style="margin-top:0.8rem;">Faire un site web c'est facile. Faire un site qui <strong>CONVERTIT</strong> &mdash; qui transforme un visiteur en client &mdash; c'est tout autre chose.</p>
+    </div>
+
+    <div class="card card-red fade-in">
+      <h4>#7 &mdash; Questions pour le comptable (OBLIGATOIRE)</h4>
+      <p>AVANT de scaler, consultez un professionnel. Questions &agrave; poser :</p>
+      <ol style="padding-left:1.2rem; margin-top:0.5rem;">
+        <li>Cumul ch&ocirc;mage + activit&eacute; en phase de test ?</li>
+        <li>Quel statut pour 3 associ&eacute;es ? (SRL, SNC, coop&eacute;rative ?)</li>
+        <li>Comment structurer les revenus ?</li>
+        <li>Cotisations sociales en ind&eacute;pendant ?</li>
+        <li>TVA alimentaire (6%) : comment &ccedil;a marche ?</li>
+        <li>Airbag cumulable avec mi-temps salari&eacute; ?</li>
+        <li>Si on a vendu informellement, quelles cons&eacute;quences ?</li>
+        <li>Charges fixes pr&eacute;visibles la premi&egrave;re ann&eacute;e ?</li>
+      </ol>
+      <p style="margin-top:0.8rem;">Et ensuite : <strong>Qui de vous 3 fait cette d&eacute;marche ? Quand ? (cette semaine)</strong></p>
+    </div>
+
+    <div class="card card-gold fade-in">
+      <h4>Bon &agrave; savoir</h4>
+      <p>L'intelligence artificielle peut vous aider &agrave; faire votre comptabilit&eacute; de base, r&eacute;diger des documents, cr&eacute;er du contenu. C'est un outil que je peux vous apprendre &agrave; utiliser.</p>
+    </div>
+
+    <!-- Q8 -->
+    <h3 class="fade-in" style="margin-top:2.5rem;">Question #8 &mdash; La convention d'associ&eacute;es</h3>
+    <p class="fade-in"><strong>M&ecirc;me entre amies &mdash; SURTOUT entre amies &mdash;</strong> il faut un document &eacute;crit. 15 ans d'amiti&eacute; peuvent exploser en 15 minutes sur un malentendu d'argent.</p>
+
+    <div class="card card-violet fade-in" style="margin-top:1.5rem;">
+      <h4>Questions &agrave; vous poser entre vous AVANT de r&eacute;diger</h4>
+      <ol style="padding-left:1.2rem;">
+        <li>Qui apporte quoi ? (argent, temps, mat&eacute;riel, comp&eacute;tences)</li>
+        <li>Comment r&eacute;partir les parts ? (&eacute;galitaire ou au m&eacute;rite ?)</li>
+        <li>Qui prend les d&eacute;cisions finales en cas de d&eacute;saccord ?</li>
+        <li>Si l'une travaille 30h et l'autre 10h, m&ecirc;me revenu ?</li>
+        <li>Qui valide les d&eacute;penses ?</li>
+        <li>Si l'une veut partir : quel pr&eacute;avis, quelles conditions ?</li>
+        <li>Si l'une est malade longtemps, que se passe-t-il ?</li>
+        <li>Comment g&eacute;rer les conflits ? (m&eacute;diation ? vote ?)</li>
+        <li>Si rien ne marche apr&egrave;s 6 mois, on fait quoi ?</li>
+        <li>Chacune peut-elle avoir une activit&eacute; en parall&egrave;le ?</li>
+        <li>On r&eacute;investit les b&eacute;n&eacute;fices ou on se les distribue ?</li>
+        <li>Qui est le repr&eacute;sentant l&eacute;gal ?</li>
+      </ol>
+    </div>
+
+    <div class="card card-green fade-in">
+      <h4>Comment r&eacute;diger cette convention</h4>
+      <p>Vous n'avez pas besoin d'un avocat &agrave; 200&nbsp;&euro;/h pour un premier draft. L'intelligence artificielle peut vous aider &agrave; structurer ce document &agrave; partir de vos r&eacute;ponses. C'est un des outils concrets que je peux vous montrer.</p>
+    </div>
+
+    <div class="verse fade-in">
+      <span class="ref">Amos 3:3</span>
+      <p class="text">&laquo; Deux hommes marchent-ils ensemble, sans en &ecirc;tre convenus ? &raquo;</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SECTION 5 : PLAN ===== -->
+<section class="section-header">
+  <div class="section-number">05</div>
+  <h2>Le plan d'action</h2>
+  <p class="sub">3 phases pour passer du r&ecirc;ve &agrave; la r&eacute;alit&eacute;</p>
+</section>
+
+<div class="container">
+  <section class="content-section">
+
+    <!-- Phase 0 -->
+    <div class="card card-red fade-in" style="margin-bottom: 2.5rem;">
+      <h4>Phase 0 &mdash; D&Eacute;CIDER (cette semaine)</h4>
+      <ol style="padding-left:1.2rem; font-weight:600;">
+        <li>On lance, oui ou non ?</li>
+        <li>Sc&eacute;nario A (mi-temps) ou B (full business) ?</li>
+        <li>Chaud ou sous vide/r&eacute;chauffer ?</li>
+        <li>Qui fait quoi ? (r&ocirc;les assign&eacute;s &agrave; chacune)</li>
+        <li>Budget de d&eacute;part r&eacute;el ?</li>
+      </ol>
+      <p style="margin-top:1rem; font-weight:400; font-size:0.9rem;">Si vous ne pouvez pas r&eacute;pondre &agrave; ces 5 questions cette semaine, c'est un signal que vous n'&ecirc;tes pas encore pr&ecirc;tes. Et c'est OK &mdash; mais soyez honn&ecirc;tes avec vous-m&ecirc;mes.</p>
+    </div>
+
+    <p class="fade-in" style="font-style:italic; margin-bottom:2.5rem; text-align:center; color:var(--text);">Chaque jour qui passe sans d&eacute;cision est un jour perdu. Pas parce qu'il faut se presser &mdash; mais parce que l'ind&eacute;cision est la pire des d&eacute;cisions.</p>
+
+    <!-- Timeline -->
+    <div class="phase-block fade-in">
+      <div class="phase-dot">1</div>
+      <div class="phase-title">STRUCTURER</div>
+      <div class="phase-timing">Semaines 1 &agrave; 4</div>
+      <ul class="phase-items">
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Consultation comptable/fiscaliste</div><div class="item-desc">Poser les 8 questions list&eacute;es. Trancher le statut juridique. Budget : 100-200 &euro;.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Convention d'associ&eacute;es</div><div class="item-desc">R&eacute;pondre aux 12 questions entre vous. R&eacute;diger un premier draft.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Calcul du co&ucirc;t r&eacute;el par plat</div><div class="item-desc">5 plats s&eacute;lectionn&eacute;s. Co&ucirc;t complet au gramme. Prix de vente = co&ucirc;t x 3.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">D&eacute;finition du persona client</div><div class="item-desc">QUI est votre cliente id&eacute;ale ? Pr&eacute;nom, &acirc;ge, situation, frustrations, d&eacute;sirs.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Positionnement et image</div><div class="item-desc">Nom de marque, couleurs de base, message cl&eacute;. Un minimum coh&eacute;rent.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Pr&eacute;sence en ligne minimum</div><div class="item-desc">Page Facebook + Instagram. Photos des 5 plats. Bio claire. Pas de site web encore.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Moyen de paiement</div><div class="item-desc">Virement + Bancontact (Sumup ou Payconiq). Pas de Stripe au d&eacute;marrage.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Logistique de base</div><div class="item-desc">Emballages command&eacute;s. Point de retrait d&eacute;fini. Process de commande simple.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="phase-block fade-in">
+      <div class="phase-dot">2</div>
+      <div class="phase-title">TESTER</div>
+      <div class="phase-timing">Semaines 4 &agrave; 8</div>
+      <ul class="phase-items">
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Lancement menu limit&eacute; (5 plats)</div><div class="item-desc">Menu en ligne (Facebook/Instagram). Commandes via WhatsApp. Prix affich&eacute;s.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Premi&egrave;res commandes</div><div class="item-desc">Entourage &eacute;largi + &eacute;glises + bouche-&agrave;-oreille. Objectif : 20-30 commandes/semaine.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">R&eacute;colte de t&eacute;moignages (PRIORIT&Eacute; HAUTE)</div><div class="item-desc">Chaque client = demande de t&eacute;moignage. Vid&eacute;o 30 sec smartphone. Objectif : 15 en 4 semaines.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Documentation de Chantal en cuisine</div><div class="item-desc">Filmer Chantal qui cuisine. Tr&eacute;pied + bon &eacute;clairage. Publication 3x/semaine minimum.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">R&eacute;cup&eacute;rer l'historique des &eacute;v&eacute;nements pass&eacute;s</div><div class="item-desc">Photos, t&eacute;moignages, preuves des mariages et &eacute;v&eacute;nements. Preuve sociale GRATUITE.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Suivi des chiffres</div><div class="item-desc">Tableau simple : commandes, CA, co&ucirc;ts, marge, retours. Chaque semaine.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Ajustement menu et prix</div><div class="item-desc">Apr&egrave;s 2 semaines : quels plats marchent ? Le prix est-il juste ? Ajuster.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="phase-block fade-in">
+      <div class="phase-dot">3</div>
+      <div class="phase-title">ACC&Eacute;L&Eacute;RER</div>
+      <div class="phase-timing">Mois 3+</div>
+      <ul class="phase-items">
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Analyse des premiers chiffres</div><div class="item-desc">CA r&eacute;el vs. objectif. Marge r&eacute;elle. Plats les plus vendus. Profil des clients.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Site web de commande</div><div class="item-desc">MAINTENANT c'est le moment. Simple, avec commande int&eacute;gr&eacute;e, t&eacute;moignages, photos.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Communication structur&eacute;e</div><div class="item-desc">Calendrier &eacute;ditorial. Types de contenu d&eacute;finis. Budget pub d&eacute;bloqu&eacute;.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">R&eacute;gularisation compl&egrave;te</div><div class="item-desc">AFSCA, TVA, soci&eacute;t&eacute; cr&eacute;&eacute;e, comptable en place. Tout propre et l&eacute;gal.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">Fid&eacute;lisation</div><div class="item-desc">Abonnement ? Carte de fid&eacute;lit&eacute; ? Les clients qui reviennent = le nerf de la guerre.</div></div></li>
+        <li><span class="phase-check">&#9675;</span><div><div class="item-title">D&eacute;cision livraison</div><div class="item-desc">Les chiffres vous diront : embaucher, sous-traiter, ou continuer en retrait.</div></div></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SECTION 6 : CLOSING ===== -->
+<section class="section-header">
+  <div class="section-number">06</div>
+  <h2>La suite</h2>
+  <p class="sub">Les petites roues sont pos&eacute;es. &Agrave; vous de p&eacute;daler.</p>
+</section>
+
+<div class="container">
+  <section class="closing-section">
+    <h3 class="fade-in">Maintenant, c'est &agrave; vous</h3>
+    <p class="fade-in">Ce document vous a pos&eacute; les petites roues sur le v&eacute;lo. Vous avez une base solide pour p&eacute;daler sans tomber. Vous savez quelles questions vous poser, dans quel ordre avancer, et quels pi&egrave;ges &eacute;viter.</p>
+
+    <div class="closing-grid fade-in">
+      <div class="card card-beige">
+        <h4>Ce que ce document vous a donn&eacute;</h4>
+        <ul>
+          <li>Une analyse honn&ecirc;te de votre &eacute;quipe et de ses forces</li>
+          <li>Un rappel de ce que notre foi nous demande</li>
+          <li>La r&eacute;alit&eacute; des aides financi&egrave;res</li>
+          <li>Les questions vitales &agrave; trancher</li>
+          <li>Un plan d'action en 3 phases</li>
+        </ul>
+      </div>
+      <div class="card card-violet">
+        <h4>Ce qu'on n'a fait que survoler</h4>
+        <ul>
+          <li>Le persona client en profondeur</li>
+          <li>Le positionnement et la strat&eacute;gie de communication</li>
+          <li>Les outils digitaux (site, paiement, commandes)</li>
+          <li>Les process internes (production, livraison, gestion)</li>
+          <li>L'IA comme outil de travail au quotidien</li>
+          <li>Le challenge continu de vos d&eacute;cisions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="closing-cta fade-in">
+      <p>Vous avez maintenant les fondations pour avancer. La question n'est pas SI vous pouvez r&eacute;ussir &mdash; c'est COMMENT vous choisissez de le faire. Seules, &agrave; votre rythme, avec les risques que &ccedil;a comporte. Ou accompagn&eacute;es, avec quelqu'un qui a un vrai int&eacute;r&ecirc;t dans votre r&eacute;ussite &mdash; pas juste professionnel, mais personnel.</p>
+      <p class="cta-text">On en parle quand vous &ecirc;tes pr&ecirc;tes.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <h2 class="serif">ELUMA</h2>
+  <div class="divider"></div>
+  <p class="tagline">&laquo; Et si c'&eacute;tait toi la solution... &raquo;</p>
+  <p class="contact">Mehdi Benlahoucine<br>mehdi.benlahoucine@eluma.be</p>
+  <div class="final-verse">
+    <strong>Proverbes 15:22</strong> &mdash; &laquo; Les projets &eacute;chouent, faute de conseil ; mais ils r&eacute;ussissent quand il y a beaucoup de conseillers. &raquo;
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+
+      // Animate bar fills
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        setTimeout(() => bar.classList.add('animated'), 200);
+      });
+
+      // Animate gauge rings
+      entry.target.querySelectorAll('.gauge-fill').forEach(g => {
+        const target = parseInt(g.dataset.target);
+        setTimeout(() => { g.style.strokeDashoffset = target; }, 300);
+      });
+
+      // Animate airbag bars
+      entry.target.querySelectorAll('.timeline-bar .bar').forEach((bar, i) => {
+        const h = bar.dataset.height;
+        setTimeout(() => { bar.style.height = h + 'px'; }, 200 + i * 200);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in, .profile, .gauge-grid, .chart-container').forEach(el => {
+  observer.observe(el);
+});
+
+// Smooth scroll
+document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+  document.querySelector('.content-section')?.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>

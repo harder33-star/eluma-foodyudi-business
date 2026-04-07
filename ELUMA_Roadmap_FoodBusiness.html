@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELUMA — Roadmap Food Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Serif+Display:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #343A3F;
+      --text: #202629;
+      --bg: #F6F2EC;
+      --bg2: #E6DED6;
+      --red: #E13B56;
+      --soft: #CDBFB6;
+      --font-serif: 'Noto Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); font-size: 1rem; line-height: 1.7; }
+
+    /* NAV */
+    .nav { position: sticky; top: 0; z-index: 100; background: var(--deep); padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--red); }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--bg); letter-spacing: 0.06em; }
+    .nav-links { display: flex; gap: 0.5rem; list-style: none; }
+    .nav-links a { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(246,242,236,0.5); text-decoration: none; padding: 0.375rem 0.75rem; border-radius: 4px; transition: all 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--bg); background: rgba(246,242,236,0.1); }
+
+    /* HERO */
+    .hero { background: var(--deep); padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, transparent, var(--bg)); }
+    .hero-badge { display: inline-block; background: var(--red); color: white; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 100px; margin-bottom: 1.5rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: var(--bg); line-height: 1.2; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--red); }
+    .hero p { font-size: 1.1rem; color: var(--soft); max-width: 600px; margin: 0 auto 2rem; }
+    .hero-tagline { font-family: var(--font-serif); font-size: 1.15rem; font-style: italic; color: var(--red); opacity: 0.9; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* SECTION HEADERS */
+    .section-header { text-align: center; padding: 4rem 0 2rem; }
+    .section-header h2 { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 600; color: var(--deep); margin-bottom: 0.75rem; }
+    .section-header p { font-size: 1rem; color: #6B7280; max-width: 650px; margin: 0 auto; }
+
+    /* TAB NAVIGATION */
+    .tabs { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .tab-btn { background: white; border: 2px solid var(--bg2); color: var(--text); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .tab-btn:hover { border-color: var(--red); color: var(--red); }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: white; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* MARKET STATS */
+    .market-section { padding: 2rem 0 3rem; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: white; border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 3px solid var(--red); }
+    .stat-card .big { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--red); line-height: 1; }
+    .stat-card .label { font-size: 0.8rem; color: #6B7280; margin-top: 0.5rem; }
+
+    .market-insight { background: white; border-radius: 12px; padding: 1.5rem 1.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 1rem; border-left: 4px solid var(--red); }
+    .market-insight h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; color: var(--deep); margin-bottom: 0.5rem; }
+    .market-insight p { font-size: 0.92rem; color: #4B5563; line-height: 1.65; }
+    .market-insight .source { font-size: 0.75rem; color: var(--soft); margin-top: 0.5rem; }
+
+    .opportunity-card { background: var(--deep); border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+    .opportunity-card h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; color: var(--bg); margin-bottom: 0.5rem; }
+    .opportunity-card p { font-size: 0.92rem; color: var(--soft); line-height: 1.65; }
+
+    .competitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .competitor-card { background: white; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .competitor-card h4 { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--deep); margin-bottom: 0.25rem; }
+    .competitor-card .type { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem; }
+    .competitor-card p { font-size: 0.85rem; color: #4B5563; line-height: 1.5; }
+
+    /* ROADMAP */
+    .roadmap { padding: 2rem 0 4rem; }
+    .step { display: grid; grid-template-columns: 80px 3px 1fr; gap: 0 1.5rem; position: relative; cursor: pointer; }
+    .step-number { text-align: center; padding-top: 1.5rem; }
+    .step-number span { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--deep); color: var(--bg); font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; transition: all 0.3s; box-shadow: 0 2px 8px rgba(52,58,63,0.2); }
+    .step:hover .step-number span, .step.active .step-number span { background: var(--red); transform: scale(1.1); box-shadow: 0 4px 16px rgba(225,59,86,0.3); }
+    .step-line { background: var(--soft); }
+    .step:last-child .step-line { background: linear-gradient(to bottom, var(--soft) 60%, transparent); }
+    .step-content { padding: 1.25rem 0 2rem; }
+    .step-card { background: white; border-radius: 12px; padding: 1.5rem 1.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 4px solid var(--soft); transition: all 0.3s; }
+    .step:hover .step-card, .step.active .step-card { border-left-color: var(--red); box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateX(4px); }
+    .step-phase { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 0.4rem; }
+    .step-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--deep); margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.92rem; color: #4B5563; line-height: 1.65; margin-bottom: 0.75rem; }
+    .step-details { display: none; padding-top: 0.75rem; border-top: 1px solid var(--bg2); margin-top: 0.75rem; }
+    .step.active .step-details { display: block; }
+    .step-checklist { list-style: none; padding: 0; }
+    .step-checklist li { padding: 0.35rem 0 0.35rem 1.5rem; position: relative; font-size: 0.88rem; color: var(--text); }
+    .step-checklist li::before { content: '\2192'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+    .alert-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: #FEF2F2; border: 1px solid #FECACA; color: var(--red); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 6px; margin-top: 0.75rem; }
+    .alert-badge::before { content: '\26A0'; }
+    .tip-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: #F0FDF4; border: 1px solid #BBF7D0; color: #059669; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 6px; margin-top: 0.5rem; }
+    .tip-badge::before { content: '\1F4A1'; }
+
+    /* REGULATORY */
+    .reg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .reg-card { background: white; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 4px solid var(--red); }
+    .reg-card h3 { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--deep); margin-bottom: 0.5rem; }
+    .reg-card p { font-size: 0.85rem; color: #4B5563; line-height: 1.6; }
+    .reg-card .priority { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.5rem; }
+    .priority-high { background: #FEE2E2; color: #DC2626; }
+    .priority-medium { background: #FEF3C7; color: #D97706; }
+
+    /* CTA */
+    .cta-section { padding: 4rem 0 3rem; text-align: center; }
+    .cta-card { background: var(--deep); border-radius: 16px; padding: 3rem 2rem; color: var(--bg); position: relative; overflow: hidden; }
+    .cta-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px; border-radius: 50%; background: rgba(225,59,86,0.08); }
+    .cta-card h2 { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem; position: relative; }
+    .cta-card p { font-size: 1rem; color: var(--soft); max-width: 550px; margin: 0 auto 1.5rem; position: relative; }
+    .cta-tag { display: inline-block; font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--red); position: relative; }
+
+    /* VISION */
+    .vision-section { padding: 3rem 0; }
+    .vision-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden; }
+    .vision-phases { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+    .vision-phase { text-align: center; padding: 1.5rem; }
+    .vision-phase h3 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; color: var(--deep); margin-bottom: 0.5rem; }
+    .vision-phase p { font-size: 0.9rem; color: #4B5563; }
+    .vision-phase .phase-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; }
+    .vision-arrow { font-size: 2rem; color: var(--red); font-weight: 700; }
+
+    .footer { padding: 2rem; text-align: center; border-top: 1px solid var(--bg2); }
+    .footer p { font-size: 0.8rem; color: var(--soft); }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.5rem 2.5rem; }
+      .step { grid-template-columns: 50px 2px 1fr; gap: 0 1rem; }
+      .step-number span { width: 40px; height: 40px; font-size: 1rem; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .vision-phases { grid-template-columns: 1fr; }
+      .vision-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">ELUMA</div>
+    <ul class="nav-links">
+      <li><a href="#marche">Le marché</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#reglementation">Obligations</a></li>
+      <li><a href="#vision">La vision</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">Audit de découverte</div>
+    <h1>Lancer votre business<br><span>de plats cuisinés en ligne</span></h1>
+    <p>Comprendre le marché, structurer le projet, avancer étape par étape. De l'idée au premier client.</p>
+    <div class="hero-tagline">Et si c'était vous la solution...</div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ÉTUDE DE MARCHÉ -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="market-section container" id="marche">
+    <div class="section-header">
+      <h2>Le marché : ce que disent les chiffres</h2>
+      <p>Avant de se lancer, il faut comprendre dans quoi on met les pieds. Voici un aperçu du marché belge de la livraison de repas et des plats préparés.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('overview')">Vue d'ensemble</button>
+      <button class="tab-btn" onclick="switchTab('consumers')">Les consommateurs</button>
+      <button class="tab-btn" onclick="switchTab('competition')">La concurrence</button>
+      <button class="tab-btn" onclick="switchTab('opportunity')">L'opportunité</button>
+    </div>
+
+    <!-- TAB: VUE D'ENSEMBLE -->
+    <div class="tab-content active" id="tab-overview">
+      <div class="stat-grid fade-in">
+        <div class="stat-card">
+          <div class="big">590M€</div>
+          <div class="label">Marché livraison de repas<br>en Belgique (2024)</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">+14%</div>
+          <div class="label">Croissance attendue<br>en 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">33%</div>
+          <div class="label">Des Belges utilisent<br>un service de livraison</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">+13%</div>
+          <div class="label">Hausse plats préparés<br>sur 5 ans (2018-2022)</div>
+        </div>
+      </div>
+
+      <div class="market-insight fade-in">
+        <h3>Un marché en pleine croissance</h3>
+        <p>Le marché belge de la livraison de repas atteint 590 millions d'euros en 2024 et devrait dépasser les 710 millions d'ici 2029. La consommation de plats préparés augmente régulièrement, portée par le manque de temps, le télétravail, et une demande croissante pour des produits de qualité, locaux et faits maison.</p>
+        <div class="source">Sources : Statista 2024, Université de Liège</div>
+      </div>
+
+      <div class="market-insight fade-in">
+        <h3>Les tendances qui jouent en votre faveur</h3>
+        <p>Trois grandes tendances favorisent un projet artisanal : la demande pour des produits locaux et frais (anti-industriel), le repas premium à domicile (les gens remplacent les sorties au restaurant par des expériences culinaires chez eux), et la montée des régimes spécifiques (healthy, halal, végétarien...) qui créent des niches mal servies par les grands acteurs.</p>
+        <div class="source">Sources : NielsenIQ 2024, Statista Consumer Insights</div>
+      </div>
+    </div>
+
+    <!-- TAB: CONSOMMATEURS -->
+    <div class="tab-content" id="tab-consumers">
+      <div class="stat-grid fade-in">
+        <div class="stat-card">
+          <div class="big">63%</div>
+          <div class="label">Des adultes belges ont commandé<br>en ligne ces 6 derniers mois</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">25-34</div>
+          <div class="label">Tranche d'âge la plus active<br>(27% des utilisateurs)</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">52%</div>
+          <div class="label">Commandent pour la variété<br>et la découverte</div>
+        </div>
+        <div class="stat-card">
+          <div class="big">166€</div>
+          <div class="label">Dépense moyenne annuelle<br>par utilisateur</div>
+        </div>
+      </div>
+
+      <div class="market-insight fade-in">
+        <h3>Deux types de clients</h3>
+        <p>Les études identifient deux profils distincts parmi les acheteurs de repas en ligne. Les "efficaces" (48%) qui cherchent la rapidité et le bon prix. Et les "curieux" (52%) qui veulent découvrir de nouvelles saveurs, gagner du temps de courses, et se faire plaisir. C'est ce deuxième groupe qui est votre cible naturelle : ils cherchent l'authenticité et la qualité, pas juste la commodité.</p>
+        <div class="source">Source : Springer Nature — Profiling Users of Meal Delivery, 2025</div>
+      </div>
+
+      <div class="market-insight fade-in">
+        <h3>Le profil type dans la région liégeoise</h3>
+        <p>Actifs de 25-45 ans, souvent en couple ou jeune famille, avec un intérêt pour la cuisine de qualité mais peu de temps pour cuisiner au quotidien. Budget repas moyen de 8-15€ par personne. Sensibles au local, au fait maison, à l'histoire derrière le produit. Présents sur Instagram et Facebook. Le bouche-à-oreille reste le canal n°1 dans une zone comme Liège.</p>
+      </div>
+    </div>
+
+    <!-- TAB: CONCURRENCE -->
+    <div class="tab-content" id="tab-competition">
+      <div class="market-insight fade-in">
+        <h3>Qui est déjà sur ce marché ?</h3>
+        <p>Le marché belge est dominé par les meal kits (ingrédients à cuisiner soi-même : HelloFresh, Foodbag) et les plateformes de livraison (Uber Eats, Deliveroo). Le créneau des plats artisanaux prêts-à-manger vendus en direct est beaucoup moins occupé, surtout en dehors de Bruxelles.</p>
+      </div>
+
+      <div class="competitor-grid fade-in">
+        <div class="competitor-card">
+          <div class="type">Concurrent direct</div>
+          <h4>Crowd Cooks</h4>
+          <p>Basé à Bruxelles, livre aussi à Liège. Plats sous vide prêts en 15 min. 49,90€/4 plats + 4,90€ livraison. Ingrédients locaux, portions généreuses (+450g). Référence du marché.</p>
+        </div>
+        <div class="competitor-card">
+          <div class="type">Meal kits</div>
+          <h4>HelloFresh / Foodbag</h4>
+          <p>Ingrédients bruts + recettes. Pas du prêt-à-manger. Autre segment, mais ils captent le budget "repas pratique" des ménages. Forte notoriété.</p>
+        </div>
+        <div class="competitor-card">
+          <div class="type">Traiteur local</div>
+          <h4>Traiteurs liégeois</h4>
+          <p>Tasiaux, Schmitz, Les Ateliers Gourmands... Traiteurs traditionnels avec peu de présence en ligne. Focus événements, pas livraison régulière. Faible digitalisation.</p>
+        </div>
+        <div class="competitor-card">
+          <div class="type">Plateformes</div>
+          <h4>Uber Eats / Deliveroo</h4>
+          <p>Restaurants livrés chez vous. Commission de 25-30% qui grignote les marges. Pas adapté aux petits producteurs artisanaux (coûts trop élevés).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: OPPORTUNITÉ -->
+    <div class="tab-content" id="tab-opportunity">
+      <div class="opportunity-card fade-in">
+        <h3>Le créneau qui s'ouvre</h3>
+        <p>Il y a un vide entre les meal kits industriels (HelloFresh) et les traiteurs traditionnels (chers, peu digitalisés). Le créneau : des plats artisanaux, faits maison, vendus en direct via les réseaux sociaux, avec une histoire authentique et une livraison locale. C'est exactement ce que vous voulez faire.</p>
+      </div>
+
+      <div class="market-insight fade-in">
+        <h3>Pourquoi Liège est un bon terrain</h3>
+        <p>Les acteurs principaux sont concentrés sur Bruxelles. Crowd Cooks livre à Liège mais ne vient pas de Liège — pas d'ancrage local. La culture culinaire wallonne est forte (boulet liégeois, salade liégeoise, tradition traiteur). Il y a un public réceptif au local et à l'artisanal. Et la taille de la zone (Liège + périphérie = ~500 000 habitants) permet de démarrer sans logistique complexe.</p>
+      </div>
+
+      <div class="market-insight fade-in">
+        <h3>Les chiffres à retenir pour votre business plan</h3>
+        <p>Coût moyen par plat artisanal vendu : multiplicateur x3 minimum sur le coût matière. Prix de vente constaté : 10-15€ par plat (segment qualité). Livraison locale : 3-5€ (perso) ou gratuite à partir de X€ de commande. Pour être rentable avec 3 personnes en complément de revenu : viser 50-80 plats/semaine. C'est atteignable en quelques mois si le produit est bon et la communication régulière.</p>
+      </div>
+
+      <div class="opportunity-card fade-in">
+        <h3>Ce qu'il reste à creuser</h3>
+        <p>Cette étude est un premier aperçu. Pour aller plus loin, il faudra : analyser précisément la concurrence locale à Liège (qui livre quoi, à quel prix), faire un test de marché réel (vendre 20-30 plats et mesurer la demande), et affiner le positionnement (quel type de cuisine, quelle promesse, quelle différence). C'est exactement le travail d'un accompagnement structuré.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ROADMAP -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="roadmap container" id="roadmap">
+    <div class="section-header">
+      <h2>Votre feuille de route</h2>
+      <p>Chaque étape est conçue pour avancer concrètement. Cliquez pour voir le détail.</p>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>1</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 0 — Avant tout</div>
+          <div class="step-title">Clarifier la vision et l'équipe</div>
+          <div class="step-desc">Avant de penser cuisine ou site web : qui porte le projet ? Pourquoi ? Et comment travaillez-vous ensemble ?</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Définir la vision commune : complément de revenu ou entreprise à temps plein ?</li>
+              <li>Clarifier les rôles de chacune (cuisine, gestion, communication, vente)</li>
+              <li>Discuter de la répartition des parts et des décisions</li>
+              <li>Rédiger une convention d'associées (même informelle au début)</li>
+              <li>Évaluer le temps disponible réel de chacune</li>
+            </ul>
+            <div class="alert-badge">Convention d'associées indispensable avant tout investissement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>2</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 0 — Avant tout</div>
+          <div class="step-title">Valider le produit</div>
+          <div class="step-desc">Un bon plat ne suffit pas. Il faut un produit vendable : standardisé, conservable, transportable, et que les gens veulent ACHETER.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Sélectionner 3-5 plats phares (pas 20)</li>
+              <li>Tester auprès de personnes HORS de l'entourage</li>
+              <li>Définir le format : prêt-à-manger, à réchauffer, ou kit ?</li>
+              <li>Calculer le coût de revient réel par plat</li>
+              <li>Choisir l'emballage adapté (conservation + transport + présentation)</li>
+            </ul>
+            <div class="tip-badge">Commencez petit : 3 plats max. Maîtrisez-les parfaitement avant d'élargir.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>3</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 1 — Les fondations</div>
+          <div class="step-title">Se mettre en règle</div>
+          <div class="step-desc">Pas sexy, mais non négociable. Vendre de la nourriture en Belgique exige des autorisations spécifiques.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>S'enregistrer auprès de l'AFSCA</li>
+              <li>Obtenir l'autorisation pour le local de préparation</li>
+              <li>Mettre en place un plan d'autocontrôle (HACCP)</li>
+              <li>Choisir un statut juridique (SRL, SNC, complémentaire...)</li>
+              <li>Ouvrir un compte bancaire professionnel</li>
+              <li>Consulter un comptable spécialisé</li>
+            </ul>
+            <div class="alert-badge">L'AFSCA peut contrôler à tout moment. Sans agrément = fermeture + amende.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>4</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 1 — Les fondations</div>
+          <div class="step-title">Connaître votre client idéal</div>
+          <div class="step-desc">Vendre "à tout le monde" = vendre à personne. Qui est la personne qui va acheter vos plats régulièrement ?</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Définir un persona précis (âge, situation, habitudes, budget)</li>
+              <li>Comprendre POURQUOI cette personne achèterait</li>
+              <li>Identifier la zone géographique réaliste</li>
+              <li>Analyser la concurrence locale</li>
+              <li>Fixer un prix cohérent (coût + marge + perception de valeur)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>5</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 2 — Tester le marché</div>
+          <div class="step-title">Lancer un test réel (MVP)</div>
+          <div class="step-desc">Pas besoin d'un site parfait. Vendez vos premiers plats avec le minimum : réseaux sociaux + bouche-à-oreille.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Créer un compte Instagram/Facebook avec de belles photos</li>
+              <li>Proposer un menu limité avec commande par DM ou WhatsApp</li>
+              <li>Livrer dans un rayon restreint ou en point de retrait</li>
+              <li>Collecter les retours clients systématiquement</li>
+              <li>Tester différents prix et observer la réaction</li>
+            </ul>
+            <div class="tip-badge">Objectif : vendre 20-30 plats les 2 premières semaines pour valider la demande.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>6</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 2 — Tester le marché</div>
+          <div class="step-title">Construire l'identité de marque</div>
+          <div class="step-desc">Un nom, un logo, un ton de voix, une histoire. Les gens n'achètent pas juste un plat — ils achètent une expérience.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Choisir un nom de marque mémorable</li>
+              <li>Créer une identité visuelle cohérente</li>
+              <li>Raconter l'histoire derrière les plats</li>
+              <li>Planifier un rythme de publication régulier (3-5 posts/semaine)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>7</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 3 — Structurer</div>
+          <div class="step-title">Optimiser la logistique</div>
+          <div class="step-desc">Le nerf de la guerre pour un business food. Du local de cuisine jusqu'à l'assiette du client.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Standardiser les recettes (même goût = confiance client)</li>
+              <li>Organiser la chaîne de production</li>
+              <li>Résoudre la chaîne du froid</li>
+              <li>Définir un système de livraison fiable et rentable</li>
+            </ul>
+            <p style="font-size:0.85rem; color:#4B5563; margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid #E6DED6;">
+              <strong>Évolution logistique :</strong> Phase 1 = livraison perso (10-15km) → Phase 2 = sous-traitance coursier, rayon élargi → Phase 3 = camionnette dédiée, livreur embauché
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>8</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 3 — Structurer</div>
+          <div class="step-title">Mettre en place les outils digitaux</div>
+          <div class="step-desc">Une fois la demande confirmée : structurer les commandes, les paiements, la gestion.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Site de commande simple ou plateforme existante</li>
+              <li>Paiement en ligne (Stripe, Mollie...)</li>
+              <li>Gestion des commandes et planification de production</li>
+              <li>Automatisation (confirmations, rappels, suivi)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>9</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 4 — Accélérer</div>
+          <div class="step-title">Fidéliser et développer</div>
+          <div class="step-desc">Un client qui revient coûte 5x moins cher qu'un nouveau. Construisez une communauté.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Programme de fidélité ou abonnement</li>
+              <li>Bouche-à-oreille organisé (parrainage, avis clients)</li>
+              <li>Explorer de nouveaux canaux (marchés, events, B2B)</li>
+              <li>Élargir la carte progressivement</li>
+              <li>Partenariats locaux (épiceries, salles de sport...)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade-in" onclick="toggleStep(this)">
+      <div class="step-number"><span>10</span></div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-card">
+          <div class="step-phase">Phase 4 — Accélérer</div>
+          <div class="step-title">Piloter par les chiffres</div>
+          <div class="step-desc">Ce qui ne se mesure pas ne s'améliore pas. Suivez vos indicateurs clés chaque semaine.</div>
+          <div class="step-details">
+            <ul class="step-checklist">
+              <li>Nombre de commandes par semaine</li>
+              <li>Coût de revient réel vs. prix de vente</li>
+              <li>Taux de clients qui recommandent</li>
+              <li>Temps de production par plat</li>
+              <li>Marge nette après tous les coûts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- RÉGLEMENTATION -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="container" id="reglementation" style="padding: 3rem 0;">
+    <div class="section-header" style="padding-top:0;">
+      <h2>Points réglementaires à vérifier</h2>
+      <p>Liste non exhaustive — un accompagnement spécialisé est recommandé pour chaque point.</p>
+    </div>
+    <div class="reg-grid">
+      <div class="reg-card fade-in">
+        <div class="priority priority-high">Priorité haute</div>
+        <h3>Agrément AFSCA</h3>
+        <p>Enregistrement obligatoire auprès de l'Agence Fédérale pour la Sécurité de la Chaîne Alimentaire avant toute activité de vente.</p>
+      </div>
+      <div class="reg-card fade-in">
+        <div class="priority priority-high">Priorité haute</div>
+        <h3>Plan HACCP</h3>
+        <p>Analyse des dangers et points critiques. Obligatoire pour toute préparation alimentaire. Des guides simplifiés existent pour les petits producteurs.</p>
+      </div>
+      <div class="reg-card fade-in">
+        <div class="priority priority-high">Priorité haute</div>
+        <h3>Local agréé</h3>
+        <p>Le lieu de préparation doit être conforme. La cuisine perso n'est généralement pas acceptée. Des cuisines partagées agréées existent (location à l'heure).</p>
+      </div>
+      <div class="reg-card fade-in">
+        <div class="priority priority-high">Priorité haute</div>
+        <h3>Statut juridique</h3>
+        <p>SRL, SNC, ou activité complémentaire. Chaque option impacte la fiscalité et la responsabilité. Comptable obligatoire.</p>
+      </div>
+      <div class="reg-card fade-in">
+        <div class="priority priority-medium">À planifier</div>
+        <h3>Étiquetage</h3>
+        <p>14 allergènes, ingrédients, DLC, conditions de conservation, coordonnées du producteur. Obligatoire sur chaque produit vendu.</p>
+      </div>
+      <div class="reg-card fade-in">
+        <div class="priority priority-medium">À planifier</div>
+        <h3>Assurance RC pro</h3>
+        <p>Couvre les risques alimentaires (intoxication, allergie...). Fortement recommandée pour tout business food.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- VISION LONG TERME -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="vision-section container" id="vision">
+    <div class="section-header" style="padding-top:0;">
+      <h2>Et demain ?</h2>
+      <p>Un projet peut évoluer. Voici ce que pourrait devenir cette aventure si les fondations sont solides.</p>
+    </div>
+    <div class="vision-card fade-in">
+      <div class="vision-phases">
+        <div class="vision-phase">
+          <div class="phase-label">Aujourd'hui</div>
+          <h3>Plats cuisinés en ligne</h3>
+          <p>Vente via réseaux sociaux et bouche-à-oreille. Livraison locale. Validation du produit et du marché.</p>
+        </div>
+        <div class="vision-arrow">&rarr;</div>
+        <div class="vision-phase">
+          <div class="phase-label">Demain</div>
+          <h3>Un lieu de vie et de rencontre</h3>
+          <p>Un espace physique où l'on vient déguster, partager, et se retrouver. Plus qu'un restaurant — un lieu de communauté, d'échange, de sens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section container">
+    <div class="cta-card fade-in">
+      <h2>C'est un vrai projet.<br>Il mérite un vrai accompagnement.</h2>
+      <p>Vous avez la passion et le talent culinaire. Ce qu'il vous manque, c'est la structure, la stratégie, et quelqu'un pour vous guider pas à pas.</p>
+      <div class="cta-tag">Et si c'était vous la solution...</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>ELUMA SRL — Mehdi Benlahoucine — Document confidentiel — Avril 2026</p>
+  </footer>
+
+  <script>
+    function toggleStep(el) {
+      const wasActive = el.classList.contains('active');
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      if (!wasActive) el.classList.add('active');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      event.target.classList.add('active');
+      // Re-observe for fade-in
+      document.querySelectorAll('#tab-' + tabId + ' .fade-in').forEach(el => observer.observe(el));
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 100;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) {
+          if (scrollY >= top && scrollY < top + height) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
